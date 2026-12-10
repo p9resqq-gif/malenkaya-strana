@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4GUOZObIBuzkMvx5AE/sRTCZg6PGJzG7//uTMFLoJak='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Маленькая страна Пушкин</title>
+<meta name="description" content="Частный английский детский сад в Пушкине, ул. Ахматовская, 6. Дети от 1,4 до 7 лет. Лицензия № 3546. Пробный день бесплатно.">
+<meta name="theme-color" content="#fffaf0">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{
+ --paper:#fffaf0;--ink:#24301f;--muted:#5d6656;--grid:#dfe9f5;--lime:#8cc63f;--green:#3f7f1a;--yellow:#ffd31a;--red:#e8553f;--blue:#3d8bd9;--line:#e8e0cc;--fs:17px;
+ --hand:"Caveat","Comic Sans MS",cursive;--sans:"Rubik","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs)/1.6 var(--sans)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:800;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.8vw,44px)}
+p{margin:0}
+.hand{font-family:var(--hand);font-weight:700}
+.todo{background:#fff3b0;border-radius:4px;padding:0 4px;font-size:.9em}
+
+/* тетрадь в клетку */
+.grid-paper{background-color:#fff;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+
+/* рисованное подчёркивание */
+.u{position:relative;white-space:nowrap}
+.u svg{position:absolute;left:-2%;bottom:-.28em;width:104%;height:.45em;overflow:visible}
+.u svg path{fill:none;stroke-width:5;stroke-linecap:round}
+
+.btn{display:inline-block;background:var(--yellow);color:var(--ink);border:2.5px solid var(--ink);border-radius:14px;padding:14px 22px;font:700 17px/1 var(--sans);text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+
+/* шапка */
+header{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:2px dashed var(--line)}
+.top{display:flex;align-items:center;gap:24px;min-height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;min-width:0}
+.logo svg{width:44px;height:44px;flex:none}
+.logo b{display:block;font-size:19px;font-weight:800;line-height:1}
+.logo span span{font-family:var(--hand);font-size:19px;color:var(--green);line-height:1}
+.top nav{display:flex;gap:22px;align-items:center}
+.top nav a,.top nav button{font:500 15.5px var(--sans);text-decoration:none;color:var(--ink);background:none;border:0;cursor:pointer;padding:6px 0}
+.top nav a:hover,.top nav button:hover{color:var(--green)}
+.tel{font-weight:700;text-decoration:none;white-space:nowrap}
+.burger{display:none;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:7px 12px;font:600 14px var(--sans);cursor:pointer;color:var(--ink)}
+.docs-panel{display:none;border-top:2px dashed var(--line);background:#fff}
+.docs-panel.show{display:block}
+.docs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-block:24px 30px}
+.docs-grid>div{min-width:0}
+.docs-grid b{display:block;font-size:14.5px;margin-bottom:8px}
+.docs-grid a{display:block;font-size:14.5px;color:var(--muted);text-decoration:none;padding:3px 0}
+.docs-grid a:hover{color:var(--ink);text-decoration:underline}
+
+/* полароид */
+.pol{background:#fff;padding:12px 12px 46px;box-shadow:0 2px 3px rgba(0,0,0,.08),0 14px 30px rgba(60,50,20,.16);position:relative;max-width:100%}
+.pol img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pol figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:700 22px/1 var(--hand);color:var(--ink)}
+.pol::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;margin-left:-55px;background:rgba(255,211,26,.55);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tilt-l{transform:rotate(-2.2deg)}
+.tilt-r{transform:rotate(2deg)}
+
+/* герой */
+.hero{padding-block:clamp(36px,6vw,72px) clamp(56px,7vw,90px);border-bottom:2px dashed var(--line)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero-grid>*{min-width:0}
+.hero .hand.top-note{font-size:26px;color:var(--red);display:block;margin-bottom:10px;transform:rotate(-2deg);transform-origin:left}
+.hero h1{font-size:clamp(36px,5.2vw,62px)}
+.hero p.lead{margin:20px 0 28px;color:var(--muted);font-size:18.5px;max-width:42ch}
+.hero .row{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.hero .row .hand{font-size:22px;color:var(--muted);line-height:1.1}
+.hero .row .hand a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--yellow)}
+.photos{position:relative;padding:18px 0 40px}
+.photos .small{position:absolute;width:44%;right:-4%;bottom:-6px;transform:rotate(5deg)}
+.photos .small figcaption{font-size:20px}
+.arrow{position:absolute;left:-6%;bottom:-2px;width:140px;color:var(--green)}
+.arrow span{display:block;font:700 22px/1 var(--hand);transform:rotate(-6deg);margin:0 0 4px 30px}
+
+/* полоса фактов */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-34px;position:relative}
+.fact{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:16px 18px;min-width:0}
+.fact:nth-child(1){background:#fff5c2;transform:rotate(-1deg)}
+.fact:nth-child(2){background:#e6f4d4;transform:rotate(.8deg)}
+.fact:nth-child(3){background:#ffe1d9;transform:rotate(-.6deg)}
+.fact:nth-child(4){background:#dcecfb;transform:rotate(1deg)}
+.fact b{display:block;font-size:26px;font-weight:800;line-height:1.1}
+.fact span{font-size:14.5px;color:var(--muted)}
+
+/* блоки */
+section{padding-block:clamp(60px,8vw,100px)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.split>*{min-width:0}
+.split.rev .media{order:2}
+.split h2{margin-bottom:16px}
+.split p{color:var(--muted);max-width:50ch}
+.list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.list li{padding-left:32px;position:relative}
+.list li::before{content:"";position:absolute;left:2px;top:.35em;width:18px;height:18px;border:2.5px solid var(--green);border-radius:5px}
+.list li::after{content:"";position:absolute;left:8px;top:.42em;width:6px;height:11px;border-right:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(40deg)}
+.note{margin-top:18px;font-size:14.5px;color:var(--muted)}
+.side-note{display:inline-block;margin-top:22px;font:700 24px/1.15 var(--hand);color:var(--blue);transform:rotate(-2deg)}
+
+/* цены — как листок в клетку */
+.sheet{border:2.5px solid var(--ink);border-radius:6px;padding:clamp(22px,4vw,44px);position:relative;margin-top:28px}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:clamp(46px,6vw,70px);border-left:2px solid #f2a3a3}
+.pr{display:grid;grid-template-columns:1.1fr 2fr auto;gap:24px;align-items:baseline;padding:16px 0 16px clamp(40px,5vw,56px);border-bottom:1.5px solid var(--grid)}
+.pr:last-child{border-bottom:0}
+.pr>*{min-width:0}
+.pr h3{font-size:19px;font-weight:700}
+.pr small{display:block;color:var(--muted);font-weight:400;font-size:14px}
+.pr p{color:var(--muted);font-size:15.5px}
+.pr .sum{font:700 30px/1 var(--hand);white-space:nowrap;text-align:right;color:var(--ink)}
+.pr .sum small{font:400 13px var(--sans);text-align:right}
+
+/* вычет */
+.calc{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:26px;box-shadow:6px 6px 0 var(--lime)}
+.calc label{display:flex;justify-content:space-between;font-weight:500;margin:16px 0 6px}
+.calc input{width:100%;accent-color:var(--green)}
+.calc .out{margin-top:20px;padding-top:16px;border-top:2px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.calc .out b{font:700 46px/1 var(--hand);color:var(--green)}
+
+details{border-bottom:2px dashed var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px}
+details p{margin-top:8px;color:var(--muted)}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact>*{min-width:0}
+.contact .big{display:block;font-size:26px;font-weight:800;text-decoration:none;margin-top:18px}
+.contact .who{font:700 20px var(--hand);color:var(--muted)}
+.zap,form{display:grid;gap:12px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:26px;box-shadow:6px 6px 0 var(--yellow)}
+input[type=text],input[type=tel]{font:inherit;padding:14px 16px;border:2px solid var(--line);border-radius:12px;width:100%;background:var(--paper)}
+input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--green)}
+form label{font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+
+.page{display:none}
+.page.on{display:block}
+.crumbs{font-size:14px;color:var(--muted);margin-bottom:12px}
+.doc{padding:12px 0;border-bottom:1px dashed var(--line)}
+
+footer{border-top:2px dashed var(--line);color:var(--muted);font-size:14.5px;padding-block:32px 44px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.lv{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:2.5px solid var(--ink);background:#fff}
+.gal img.t{grid-row:span 2;aspect-ratio:auto;height:100%}
+.team{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:28px}
+.team img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:2.5px solid var(--ink)}
+.dl{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:0;max-width:760px}
+.dl li{border-bottom:1px dashed var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.dl li a{font-weight:500}.dl li span{color:var(--muted);font-size:14px;white-space:nowrap}
+.card{max-width:760px;margin-top:22px;border-collapse:collapse;width:100%}
+.card td{padding:9px 0;border-bottom:1px dashed var(--line);vertical-align:top}.card td:first-child{color:var(--muted);width:40%;padding-right:16px}
+.page .gal{grid-template-columns:repeat(3,1fr)}
+body.lowvision{--fs:22px;--muted:#000;--ink:#000;--grid:#fff;filter:grayscale(1)}
+body.lowvision .tilt-l,body.lowvision .tilt-r,body.lowvision .fact{transform:none!important}
+
+@media (max-width:900px){
+ .top nav{display:none}
+ .top nav.show{display:flex;flex-direction:column;align-items:flex-start;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:12px 20px 18px;border-bottom:2px dashed var(--line);gap:8px}
+ .burger{display:block}
+ .hero-grid,.split,.contact{grid-template-columns:1fr}
+ .hero-grid .photos{order:-1;margin-inline:8px}
+ .split.rev .media{order:0}
+ .facts{grid-template-columns:1fr 1fr;margin-top:28px}
+ .docs-grid{grid-template-columns:1fr}
+ .pr{grid-template-columns:1fr auto}
+ .pr p{grid-column:1/-1;grid-row:2}
+ .arrow{display:none}
+ .media{padding-inline:8px}
+}
+@media (max-width:900px){.gal,.page .gal{grid-template-columns:1fr 1fr}.team{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.tel{display:none}.fact b{font-size:21px}.photos .small{width:48%;right:-2%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="logo" href="#home">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 21 22 8l16 13" fill="none" stroke="#e8553f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 19v17h24V19" fill="#ffd31a" stroke="#24301f" stroke-width="2.5" stroke-linejoin="round"/><rect x="19" y="26" width="7" height="10" fill="#8cc63f" stroke="#24301f" stroke-width="2"/><circle cx="35" cy="8" r="4" fill="#ffd31a" stroke="#24301f" stroke-width="2"/></svg>
+      <span><b>Маленькая страна</b><span>детский сад в Пушкине</span></span>
+    </a>
+    <nav id="nav">
+      <a href="#o-sade">О саде</a>
+      <a href="#foto">Фото</a>
+      <a href="#ceny">Цены</a>
+      <a href="#vychet">Вычет</a>
+      <a href="#zapis">Контакты</a>
+      <button id="docsBtn">Сведения и документы ▾</button>
+    </nav>
+    <a class="tel" href="tel:+79119950507">+7 911 995-05-07</a>
+    <button class="burger" id="burger">Меню</button>
+  </div>
+  <div class="docs-panel" id="docs"><div class="wrap docs-grid" id="docsGrid"></div></div>
+</header>
+
+<main id="main"></main>
+
+<footer><div class="wrap">
+  <div>ЧУДО «Маленькая страна Пушкин», частный детский сад<br>г. Пушкин, ул. Ахматовская, 6 · лицензия № 3546 от 21.08.2018<br>ИНН 7820058057 · ОГРН 1177800003930 · pyatnova1978@me.com</div>
+  <div><a href="https://vk.com/stranapushkin" target="_blank" rel="noopener">ВКонтакте</a> · <button class="lv" id="lv">Версия для слабовидящих</button></div>
+</div></footer>
+
+<script>
+const U=(t,c)=>`<span class="u">${t}<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 7 C 20 2, 40 9, 60 5 S 90 3, 98 6" stroke="${c}"/></svg></span>`;
+const DOCS={
+ "Сведения об образовательной организации":["Основные сведения", "Структура и органы управления образовательной организацией", "Документы", "Образование", "Руководство", "Педагогический состав", "Материально-техническое обеспечение и оснащенность образовательного процесса. Доступная среда", "Платные образовательные услуги", "Финансово-хозяйственная деятельность", "Вакантные места для приема (перевода) обучающихся", "Стипендии и меры поддержки обучающихся", "Международное сотрудничество", "Организация питания в образовательной организации", "Образовательные стандарты и требования"],
+ "Родителям":["Приём в детский сад","Документы для приёма","Оплата материнским капиталом","Налоговый вычет","Для будущих первоклассников"],
+ "Информация":["Противодействие коррупции","Дополнительное образование","Защита персональных данных","ГО и ЧС","Охрана здоровья","Противопожарная безопасность","Нормативная база","Антитеррористическая защищённость","Профилактика детского дорожно-транспортного травматизма"]
+};
+
+const L=(h,t,k)=>`<li><a href="docs/${h}" target="_blank" rel="noopener">${t}</a><span>${k||h.split('.').pop().toUpperCase()}</span></li>`;
+const UL=a=>`<ul class="dl">${a.join('')}</ul>`;
+const GAL=ids=>`<div class="gal">${ids.split(' ').map(i=>`<img src="img/real/${i}.jpg" alt="Помещения детского сада" loading="lazy">`).join('')}</div>`;
+const PRIEM=[L('pravila-priema.doc','Правила приёма обучающихся'),L('dogovor-obraz-2026.pdf','Договор на образовательные услуги 2026'),L('prikaz-ceny-2026.pdf','Приказ о стоимости услуг с 01.12.2026')];
+const MAT=[L('dogovor-uhod-matkapital.pdf','Договор на присмотр и уход (материнский капитал)'),L('dogovor-obraz-matkapital-2026-27.pdf','Договор на образовательные услуги, материнский капитал, 2026–27')];
+const C={
+"Основные сведения":`<table class="card">
+<tr><td>Полное наименование</td><td>Частное учреждение дошкольного образования «Маленькая страна Пушкин»</td></tr>
+<tr><td>Сокращённое наименование</td><td>ЧУДО «Маленькая страна Пушкин»</td></tr>
+<tr><td>Адрес</td><td>196608, Санкт-Петербург, г. Пушкин, ул. Ахматовская, д. 6, лит. А, пом. 3-Н</td></tr>
+<tr><td>Режим работы</td><td>понедельник–пятница, 7:30–19:30</td></tr>
+<tr><td>Директор</td><td>Пятнова Татьяна Валентиновна</td></tr>
+<tr><td>Телефоны</td><td>+7 911 995-05-07, +7 812 608-11-60</td></tr>
+<tr><td>Электронная почта</td><td>pyatnova1978@me.com</td></tr>
+<tr><td>ОГРН / ИНН / КПП</td><td>1177800003930 / 7820058057 / 782001001</td></tr>
+<tr><td>Лицензия</td><td>№ 3546 от 21.08.2018</td></tr>
+</table>`+UL([L('kartochka.doc','Карточка учреждения')]),
+"Документы":`<h3 style="margin-top:26px">Правоустанавливающие документы</h3>`+UL([L('licenziya.pdf','Лицензия на образовательную деятельность'),L('ustav.pdf','Устав'),L('svid-minyust.jpg','Свидетельство Минюста о регистрации'),L('svid-nalog.jpg','Свидетельство о постановке на налоговый учёт'),L('zakl-1.jpg','Заключение СЭС / пожнадзора, лист 1'),L('zakl-2.jpg','Заключение СЭС / пожнадзора, лист 2')])+`<h3 style="margin-top:30px">Локальные акты</h3>`+UL([L('pravila-priema.doc','Правила приёма обучающихся'),L('prikaz-ceny-2026.pdf','Приказ № 15 о стоимости услуг с 01.12.2026'),L('prikaz-stoimost-2023.jpg','Приказ о стоимости 2023–2024')]),
+"Образование":`<p style="margin-top:18px;color:var(--muted);max-width:60ch">Работаем по основной образовательной программе дошкольного образования на основе программы «Мозаика», по ФГОС ДО.</p>`+UL([L('mozaika-2024-2025.pdf','Образовательная программа «Мозаика» 2024–2025'),L('prezentaciya-mozaika.pdf','Презентация программы «Мозаика»'),L('oop-2023-2024.pdf','ООП ДО 2023–2024'),L('oop-2022-2023.pdf','ООП 2022–2023'),L('oop-2021-2022.pdf','ООП 2021–2022'),L('mozaika.pdf','Программа «Мозаика»')]),
+"Платные образовательные услуги":UL([L('prikaz-ceny-2026.pdf','Приказ о стоимости услуг с 01.12.2026'),L('dogovor-obraz-2026.pdf','Договор на образовательные услуги 2026'),...MAT]),
+"Доступная среда":UL([L('pasport-dostupnosti.pdf','Паспорт доступности'),L('marshrut.pdf','Маршрут'),L('pamyatka.pdf','Памятка'),L('anketa-dostupnost.pdf','Анкета'),L('pravovye-akty.docx','Федеральные правовые акты')]),
+"Материально-техническое обеспечение и оснащённость":`<p style="margin-top:18px;color:var(--muted);max-width:60ch">Игровые и спальные комнаты, спортивный зал, туалетные комнаты с детской сантехникой, своя огороженная площадка для прогулок.</p>`+GAL('05925 05963 05984 06425 06029 05991 05736 05741 06117'),
+"Приём в детский сад":UL(PRIEM),
+"Документы для приёма":UL(PRIEM),
+"Оплата материнским капиталом":UL(MAT),
+"Защита персональных данных":UL([L('zakon-pd.docx','Нормативные правовые документы по защите персональных данных')]),
+"Руководство":`<table class="card"><tr><td>Директор</td><td>Пятнова Татьяна Валентиновна</td></tr><tr><td>Телефон</td><td>+7 911 995-05-07</td></tr><tr><td>Почта</td><td>pyatnova1978@me.com</td></tr></table>`
+};
+C["Налоговый вычет"]="<p style=\"margin-top:18px;max-width:64ch\">У сада есть лицензия № 3546 от 21.08.2018, поэтому за оплату можно получить социальный налоговый вычет на обучение ребёнка: 13% от суммы, если расходы до 110 000 ₽ в год на ребёнка, то есть до 14 300 ₽.</p><p style=\"margin-top:18px;max-width:64ch\">Что понадобится: договор с садом, копия лицензии, документы об оплате (чеки или выписки) и справка об оплате образовательных услуг, её выдаёт сад по запросу. Заявить вычет можно через личный кабинет на сайте ФНС или у работодателя.</p><p style=\"margin-top:18px;max-width:64ch\">Вычет не дают за месяцы, оплаченные материнским капиталом.</p><ul class=\"dl\"><li><a href=\"docs/licenziya.pdf\" target=\"_blank\">Лицензия</a><span>PDF</span></li><li><a href=\"docs/dogovor-obraz-2026.pdf\" target=\"_blank\">Договор на образовательные услуги</a><span>PDF</span></li></ul>";
+C["Для будущих первоклассников"]="<p style=\"margin-top:18px;max-width:64ch\">В старшей группе готовим к школе: счёт и первые задачи, звуки и буквы, чтение по слогам, логика, внимание, умение слушать задание и работать за столом. Английский продолжается каждый день.</p><p style=\"margin-top:18px;max-width:64ch\">Если нужен логопед, Ольга Михайловна Екимова занимается прямо в саду. Детям сада занятие 1 500 ₽.</p>";
+C["Педагогический состав"]="<div class=\"team\"><img src=\"img/real/06301.jpg\" alt=\"Педагог детского сада\" loading=\"lazy\"><img src=\"img/real/06321.jpg\" alt=\"Педагог детского сада\" loading=\"lazy\"><img src=\"img/real/06355.jpg\" alt=\"Педагог детского сада\" loading=\"lazy\"><img src=\"img/real/06364.jpg\" alt=\"Педагог детского сада\" loading=\"lazy\"><img src=\"img/real/06375.jpg\" alt=\"Педагог детского сада\" loading=\"lazy\"><img src=\"img/real/06407.jpg\" alt=\"Педагог детского сада\" loading=\"lazy\"></div><p style=\"margin-top:18px;max-width:64ch\">Логопед: Екимова Ольга Михайловна.</p>";
+C["Организация питания"]="<p style=\"margin-top:18px;max-width:64ch\">Кормим пять раз в день: завтрак, второй завтрак, обед, полдник и ужин. В меню супы, каши, мясо, рыба, овощи и фрукты. Меню на неделю пришлём по запросу.</p><p style=\"margin-top:18px;max-width:64ch\">Если ребёнок пропустил день, питание пересчитываем: 600 ₽ за день при полном дне, 350 ₽ при неполном.</p>";
+C["Вакантные места для приёма (перевода)"]="<p style=\"margin-top:18px;max-width:64ch\">Свободные места есть не во всех группах. Уточните наличие мест для вашего возраста по телефону +7 911 995-05-07, а первый день можно провести у нас бесплатно.</p>";
+C["Стипендии и меры поддержки"]="<p style=\"margin-top:18px;max-width:64ch\">Стипендии в дошкольном образовании не предусмотрены.</p><p style=\"margin-top:18px;max-width:64ch\">Для семей: оплата материнским капиталом и налоговый вычет 13% за обучение ребёнка.</p>";
+C["Международное сотрудничество"]="<p style=\"margin-top:18px;max-width:64ch\">Международное сотрудничество учреждение не ведёт.</p>";
+C["Дополнительное образование"]="<p style=\"margin-top:18px;max-width:64ch\">В саду работают дополнительные занятия:</p><ul class=\"list\"><li>английский язык каждый день</li><li>логопед, 1 600 ₽ за занятие, детям сада 1 500 ₽</li><li>песочная терапия, абонемент 8 занятий 2 400 ₽, детям сада 1 600 ₽</li></ul>";
+C["Охрана здоровья"]="<p style=\"margin-top:18px;max-width:64ch\">Сад работает по санитарным нормам, есть заключение Роспотребнадзора. В группах бактерицидные лампы, ежедневные прогулки на своей огороженной площадке, дневной сон, пятиразовое питание. Первые дни адаптации ребёнок остаётся до 13:00.</p><ul class=\"dl\"><li><a href=\"docs/zakl-1.jpg\" target=\"_blank\">Заключение, лист 1</a><span>JPG</span></li><li><a href=\"docs/zakl-2.jpg\" target=\"_blank\">Заключение, лист 2</a><span>JPG</span></li></ul>";
+C["Противопожарная безопасность"]="<p style=\"margin-top:18px;max-width:64ch\">Помещение соответствует требованиям пожарного надзора, есть заключение. С детьми проводим занятия по безопасному поведению, сотрудники проходят инструктаж.</p><ul class=\"dl\"><li><a href=\"docs/zakl-1.jpg\" target=\"_blank\">Заключение, лист 1</a><span>JPG</span></li><li><a href=\"docs/zakl-2.jpg\" target=\"_blank\">Заключение, лист 2</a><span>JPG</span></li></ul><table class=\"card\"><tr><td>Единый номер экстренных служб</td><td>112</td></tr><tr><td>Пожарная охрана</td><td>101</td></tr><tr><td>Полиция</td><td>102</td></tr><tr><td>Скорая помощь</td><td>103</td></tr></table>";
+C["ГО и ЧС"]="<p style=\"margin-top:18px;max-width:64ch\">При чрезвычайной ситуации действуйте по указаниям сотрудников сада. Телефоны экстренных служб:</p><table class=\"card\"><tr><td>Единый номер экстренных служб</td><td>112</td></tr><tr><td>Пожарная охрана</td><td>101</td></tr><tr><td>Полиция</td><td>102</td></tr><tr><td>Скорая помощь</td><td>103</td></tr></table><p style=\"margin-top:18px;max-width:64ch\">Локальные акты учреждения по этому разделу можно получить у директора. Директор Пятнова Татьяна Валентиновна: +7 911 995-05-07, pyatnova1978@me.com.</p>";
+C["Антитеррористическая защищённость"]="<p style=\"margin-top:18px;max-width:64ch\">Вход в сад контролируется, ведётся видеонаблюдение. Посторонних в группы не пускаем, ребёнка отдаём только родителям или людям, указанным в договоре.</p><p style=\"margin-top:18px;max-width:64ch\">Если увидели подозрительный предмет или человека, сообщите сотруднику сада и позвоните 112.</p><p style=\"margin-top:18px;max-width:64ch\">Локальные акты учреждения по этому разделу можно получить у директора. Директор Пятнова Татьяна Валентиновна: +7 911 995-05-07, pyatnova1978@me.com.</p>";
+C["Профилактика детского дорожно-транспортного травматизма"]="<p style=\"margin-top:18px;max-width:64ch\">Советы родителям: держите ребёнка за руку у дороги, переходите только по переходу и на зелёный свет, в машине возите ребёнка только в детском кресле, на тёмную одежду пришейте светоотражатели.</p><p style=\"margin-top:18px;max-width:64ch\">С детьми в группах разбираем правила дорожного движения в играх.</p>";
+C["Противодействие коррупции"]="<p style=\"margin-top:18px;max-width:64ch\">Учреждение работает по Федеральному закону от 25.12.2008 № 273-ФЗ «О противодействии коррупции». Оплата услуг только по договору и по ценам, утверждённым приказом.</p><p style=\"margin-top:18px;max-width:64ch\">Если вы столкнулись с нарушением, сообщите директору: Директор Пятнова Татьяна Валентиновна: +7 911 995-05-07, pyatnova1978@me.com.</p>";
+C["Нормативная база"]="<ul class=\"dl\"><li>Федеральный закон от 29.12.2012 № 273-ФЗ «Об образовании в Российской Федерации»<span></span></li><li>ФГОС дошкольного образования, приказ Минобрнауки России от 17.10.2013 № 1155<span></span></li><li><a href=\"docs/pravovye-akty.docx\" target=\"_blank\">Федеральные правовые акты (доступная среда)</a><span>DOCX</span></li><li><a href=\"docs/zakon-pd.docx\" target=\"_blank\">Документы по защите персональных данных</a><span>DOCX</span></li><li><a href=\"docs/ustav.pdf\" target=\"_blank\">Устав</a><span>PDF</span></li></ul>";
+C["Структура и органы управления"]="<table class=\"card\"><tr><td>Руководитель</td><td>Директор Пятнова Татьяна Валентиновна</td></tr><tr><td>Адрес</td><td>г. Пушкин, ул. Ахматовская, д. 6, лит. А, пом. 3-Н</td></tr><tr><td>Телефон</td><td>+7 911 995-05-07, +7 812 608-11-60</td></tr><tr><td>Почта</td><td>pyatnova1978@me.com</td></tr></table><p style=\"margin-top:18px;max-width:64ch\">Органы управления определены Уставом учреждения.</p><ul class=\"dl\"><li><a href=\"docs/ustav.pdf\" target=\"_blank\">Устав</a><span>PDF</span></li></ul>";
+C["Образовательные стандарты и требования"]="<p style=\"margin-top:18px;max-width:64ch\">Образовательная деятельность ведётся по ФГОС дошкольного образования (приказ Минобрнауки России от 17.10.2013 № 1155) и по основной образовательной программе на основе программы «Мозаика».</p><ul class=\"dl\"><li><a href=\"docs/mozaika-2024-2025.pdf\" target=\"_blank\">Программа «Мозаика» 2024–2025</a><span>PDF</span></li></ul>";
+C["Финансово-хозяйственная деятельность"]="<p style=\"margin-top:18px;max-width:64ch\">Сад работает на средства родителей по договорам об оказании услуг. Стоимость услуг утверждена приказом.</p><ul class=\"dl\"><li><a href=\"docs/prikaz-ceny-2026.pdf\" target=\"_blank\">Приказ № 15 о стоимости услуг с 01.12.2026</a><span>PDF</span></li></ul><p style=\"margin-top:18px;max-width:64ch\">Локальные акты учреждения по этому разделу можно получить у директора. Директор Пятнова Татьяна Валентиновна: +7 911 995-05-07, pyatnova1978@me.com.</p>";
+C["Основные сведения"]="<table class=\"card\"><tr><td>Полное наименование</td><td>Частное учреждение дошкольного образования «Маленькая страна Пушкин»</td></tr><tr><td>Сокращённое наименование</td><td>ЧУДО «Маленькая страна Пушкин»</td></tr><tr><td>Дата создания</td><td>2017 год (ОГРН 1177800003930) <span class=\"todo\">уточняется</span></td></tr><tr><td>Учредитель</td><td><span class=\"todo\">уточняется</span></td></tr><tr><td>Место нахождения</td><td>196608, Санкт-Петербург, г. Пушкин, ул. Ахматовская, д. 6, лит. А, пом. 3-Н</td></tr><tr><td>Режим и график работы</td><td>понедельник–пятница, 7:30–19:30; суббота, воскресенье и праздничные дни: выходные</td></tr><tr><td>Телефоны</td><td>+7 911 995-05-07, +7 812 608-11-60</td></tr><tr><td>Электронная почта</td><td>pyatnova1978@me.com</td></tr><tr><td>Место осуществления образовательной деятельности</td><td>196608, Санкт-Петербург, г. Пушкин, ул. Ахматовская, д. 6, лит. А, пом. 3-Н</td></tr><tr><td>Лицензия</td><td>№ 3546 от 21.08.2018, бессрочно</td></tr></table><ul class=\"dl\"><li><a href=\"docs/licenziya.pdf\" target=\"_blank\" rel=\"noopener\">Лицензия на образовательную деятельность</a><span>PDF</span></li><li><a href=\"docs/kartochka.doc\" target=\"_blank\" rel=\"noopener\">Карточка учреждения</a><span>DOC</span></li></ul>";
+C["Структура и органы управления образовательной организацией"]="<table class=\"card\"><tr><td>Единоличный исполнительный орган</td><td>Директор Пятнова Татьяна Валентиновна</td></tr><tr><td>Место нахождения</td><td>г. Пушкин, ул. Ахматовская, д. 6, лит. А, пом. 3-Н</td></tr><tr><td>Телефон, почта</td><td>+7 911 995-05-07, pyatnova1978@me.com</td></tr><tr><td>Коллегиальные органы управления</td><td>по Уставу <span class=\"todo\">уточняется</span></td></tr><tr><td>Структурные подразделения</td><td>не созданы</td></tr></table><ul class=\"dl\"><li><a href=\"docs/ustav.pdf\" target=\"_blank\" rel=\"noopener\">Устав</a><span>PDF</span></li><li>Положения об органах управления<span><span class=\"todo\">уточняется</span></span></li></ul>";
+C["Документы"]="<ul class=\"dl\"><li><a href=\"docs/ustav.pdf\" target=\"_blank\" rel=\"noopener\">Устав</a><span>PDF</span></li><li><a href=\"docs/licenziya.pdf\" target=\"_blank\" rel=\"noopener\">Лицензия на образовательную деятельность</a><span>PDF</span></li><li><a href=\"docs/svid-minyust.jpg\" target=\"_blank\" rel=\"noopener\">Свидетельство о регистрации (Минюст)</a><span>JPG</span></li><li><a href=\"docs/svid-nalog.jpg\" target=\"_blank\" rel=\"noopener\">Свидетельство о постановке на налоговый учёт</a><span>JPG</span></li><li><a href=\"docs/pravila-priema.doc\" target=\"_blank\" rel=\"noopener\">Правила приёма обучающихся</a><span>DOC</span></li><li>Правила внутреннего распорядка обучающихся<span><span class=\"todo\">уточняется</span></span></li><li>Правила внутреннего трудового распорядка<span><span class=\"todo\">уточняется</span></span></li><li>Режим занятий обучающихся<span><span class=\"todo\">уточняется</span></span></li><li>Порядок и основания перевода, отчисления и восстановления<span><span class=\"todo\">уточняется</span></span></li><li>Порядок оформления возникновения, приостановления и прекращения отношений с родителями<span><span class=\"todo\">уточняется</span></span></li><li>Отчёт о результатах самообследования<span><span class=\"todo\">уточняется</span></span></li><li><a href=\"docs/prikaz-ceny-2026.pdf\" target=\"_blank\" rel=\"noopener\">Приказ № 15 о стоимости услуг с 01.12.2026</a><span>PDF</span></li><li><a href=\"docs/zakl-1.jpg\" target=\"_blank\" rel=\"noopener\">Заключение надзорных органов, лист 1</a><span>JPG</span></li><li><a href=\"docs/zakl-2.jpg\" target=\"_blank\" rel=\"noopener\">Заключение надзорных органов, лист 2</a><span>JPG</span></li></ul><p style=\"margin-top:14px;max-width:66ch\">Предписания органов государственного контроля (надзора) в сфере образования: отсутствуют <span class=\"todo\">уточняется</span>.</p>";
+C["Образование"]="<table class=\"card\"><tr><td>Уровень образования</td><td>дошкольное образование</td></tr><tr><td>Образовательная программа</td><td>Основная образовательная программа дошкольного образования ЧУДО «Маленькая страна Пушкин» (на основе программы «Мозаика»)</td></tr><tr><td>Форма обучения</td><td>очная</td></tr><tr><td>Нормативный срок обучения</td><td>до 6 лет (с 1 года 4 месяцев до 7 лет)</td></tr><tr><td>Язык образования</td><td>русский</td></tr><tr><td>Численность обучающихся по договорам об образовании</td><td><span class=\"todo\">уточняется</span></td></tr><tr><td>Численность обучающихся за счёт бюджетных ассигнований</td><td>0 (бюджетного финансирования нет)</td></tr><tr><td>Численность обучающихся — иностранных граждан</td><td><span class=\"todo\">уточняется</span></td></tr><tr><td>Результаты перевода, восстановления и отчисления</td><td><span class=\"todo\">уточняется</span></td></tr></table><ul class=\"dl\"><li><a href=\"docs/mozaika-2024-2025.pdf\" target=\"_blank\" rel=\"noopener\">Образовательная программа «Мозаика» 2024–2025</a><span>PDF</span></li><li><a href=\"docs/prezentaciya-mozaika.pdf\" target=\"_blank\" rel=\"noopener\">Презентация программы</a><span>PDF</span></li><li><a href=\"docs/oop-2023-2024.pdf\" target=\"_blank\" rel=\"noopener\">ООП ДО 2023–2024</a><span>PDF</span></li><li><a href=\"docs/oop-2022-2023.pdf\" target=\"_blank\" rel=\"noopener\">ООП 2022–2023</a><span>PDF</span></li><li><a href=\"docs/oop-2021-2022.pdf\" target=\"_blank\" rel=\"noopener\">ООП 2021–2022</a><span>PDF</span></li><li><a href=\"docs/mozaika.pdf\" target=\"_blank\" rel=\"noopener\">Программа «Мозаика»</a><span>PDF</span></li><li>Календарный учебный график<span><span class=\"todo\">уточняется</span></span></li><li>Учебный план<span><span class=\"todo\">уточняется</span></span></li></ul>";
+C["Руководство"]="<table class=\"card\"><tr><td>ФИО</td><td>Пятнова Татьяна Валентиновна</td></tr><tr><td>Должность</td><td>Директор</td></tr><tr><td>Телефон</td><td>+7 911 995-05-07, +7 812 608-11-60</td></tr><tr><td>Электронная почта</td><td>pyatnova1978@me.com</td></tr><tr><td>Заместители</td><td>не предусмотрены штатным расписанием <span class=\"todo\">уточняется</span></td></tr></table>";
+C["Педагогический состав"]="<div class=\"team\"><img src=\"img/real/06301.jpg\" alt=\"Педагог\" loading=\"lazy\"><img src=\"img/real/06321.jpg\" alt=\"Педагог\" loading=\"lazy\"><img src=\"img/real/06355.jpg\" alt=\"Педагог\" loading=\"lazy\"><img src=\"img/real/06364.jpg\" alt=\"Педагог\" loading=\"lazy\"><img src=\"img/real/06375.jpg\" alt=\"Педагог\" loading=\"lazy\"><img src=\"img/real/06407.jpg\" alt=\"Педагог\" loading=\"lazy\"></div><p style=\"margin-top:14px;max-width:66ch\">По каждому педагогу размещаются: ФИО, должность, преподаваемые занятия, уровень образования и квалификация, повышение квалификации за последние 3 года, профессиональная переподготовка, стаж работы, программа, в реализации которой участвует.</p><div style=\"overflow-x:auto\"><table class=\"card\"><tr><td><b>ФИО</b></td><td><b>Должность</b></td></tr><tr><td>Екимова Ольга Михайловна</td><td>Учитель-логопед</td></tr><tr><td><span class=\"todo\">уточняется</span></td><td>Воспитатели, педагог английского языка</td></tr></table></div>";
+C["Материально-техническое обеспечение и оснащенность образовательного процесса. Доступная среда"]="<h3 style=\"margin-top:28px\">Материально-техническое обеспечение</h3><table class=\"card\"><tr><td>Учебные кабинеты (групповые помещения)</td><td>игровые комнаты с мебелью по росту детей, развивающими уголками, книгами и игрушками</td></tr><tr><td>Объекты для практических занятий</td><td>уголки сюжетно-ролевых игр, конструирования, творчества, световой стол для песочной терапии</td></tr><tr><td>Библиотека</td><td>книжные уголки в группах</td></tr><tr><td>Объекты спорта</td><td>спортивный зал с матами, мячами, тоннелями, игровым инвентарём; огороженная прогулочная площадка</td></tr><tr><td>Средства обучения и воспитания</td><td>развивающие игры, наглядные пособия, материалы для творчества, магнитные доски</td></tr><tr><td>Доступ к информационным системам и сетям</td><td>для воспитанников не предоставляется (дошкольный возраст)</td></tr><tr><td>Электронные образовательные ресурсы</td><td>не используются воспитанниками</td></tr><tr><td>Спальни</td><td>спальные места в групповых помещениях</td></tr><tr><td>Общежитие, интернат</td><td>отсутствуют</td></tr></table><div class=\"gal\"><img src=\"img/real/05925.jpg\" alt=\"Помещения детского сада\" loading=\"lazy\"><img src=\"img/real/05963.jpg\" alt=\"Помещения детского сада\" loading=\"lazy\"><img src=\"img/real/05984.jpg\" alt=\"Помещения детского сада\" loading=\"lazy\"><img src=\"img/real/06425.jpg\" alt=\"Помещения детского сада\" loading=\"lazy\"><img src=\"img/real/06029.jpg\" alt=\"Помещения детского сада\" loading=\"lazy\"><img src=\"img/real/05991.jpg\" alt=\"Помещения детского сада\" loading=\"lazy\"><img src=\"img/real/05736.jpg\" alt=\"Помещения детского сада\" loading=\"lazy\"><img src=\"img/real/05741.jpg\" alt=\"Помещения детского сада\" loading=\"lazy\"><img src=\"img/real/06117.jpg\" alt=\"Помещения детского сада\" loading=\"lazy\"></div><h3 style=\"margin-top:28px\">Доступная среда</h3><table class=\"card\"><tr><td>Доступ в здание для инвалидов и лиц с ОВЗ</td><td>по паспорту доступности</td></tr><tr><td>Специальные технические средства обучения</td><td>по паспорту доступности</td></tr></table><ul class=\"dl\"><li><a href=\"docs/pasport-dostupnosti.pdf\" target=\"_blank\" rel=\"noopener\">Паспорт доступности</a><span>PDF</span></li><li><a href=\"docs/marshrut.pdf\" target=\"_blank\" rel=\"noopener\">Маршрут</a><span>PDF</span></li><li><a href=\"docs/pamyatka.pdf\" target=\"_blank\" rel=\"noopener\">Памятка</a><span>PDF</span></li><li><a href=\"docs/anketa-dostupnost.pdf\" target=\"_blank\" rel=\"noopener\">Анкета</a><span>PDF</span></li><li><a href=\"docs/pravovye-akty.docx\" target=\"_blank\" rel=\"noopener\">Федеральные правовые акты</a><span>DOCX</span></li></ul>";
+C["Платные образовательные услуги"]="<table class=\"card\"><tr><td>Полный день, 7:30–19:30</td><td>36 000 ₽ в месяц</td></tr><tr><td>Неполный день, 7:30–12:45 (адаптация)</td><td>24 000 ₽ в месяц</td></tr><tr><td>Разовое посещение, 7:30–19:30</td><td>2 500 ₽ в день (абонемент от 5)</td></tr><tr><td>Перерасчёт питания при отсутствии</td><td>600 ₽ / 350 ₽ в день</td></tr><tr><td>Логопед</td><td>1 600 ₽ за занятие, детям сада 1 500 ₽</td></tr><tr><td>Песочная терапия</td><td>абонемент 8 занятий 2 400 ₽, детям сада 1 600 ₽</td></tr></table><ul class=\"dl\"><li><a href=\"docs/prikaz-ceny-2026.pdf\" target=\"_blank\" rel=\"noopener\">Приказ № 15 о стоимости услуг с 01.12.2026</a><span>PDF</span></li><li><a href=\"docs/dogovor-obraz-2026.pdf\" target=\"_blank\" rel=\"noopener\">Образец договора на образовательные услуги</a><span>PDF</span></li><li><a href=\"docs/dogovor-obraz-matkapital-2026-27.pdf\" target=\"_blank\" rel=\"noopener\">Образец договора, материнский капитал, 2026–27</a><span>PDF</span></li><li><a href=\"docs/dogovor-uhod-matkapital.pdf\" target=\"_blank\" rel=\"noopener\">Образец договора на присмотр и уход, материнский капитал</a><span>PDF</span></li><li>Порядок оказания платных образовательных услуг<span><span class=\"todo\">уточняется</span></span></li></ul>";
+C["Финансово-хозяйственная деятельность"]="<table class=\"card\"><tr><td>Объём деятельности за счёт бюджета</td><td>0 ₽, бюджетного финансирования нет</td></tr><tr><td>Объём деятельности по договорам за счёт средств физических лиц</td><td><span class=\"todo\">уточняется</span></td></tr><tr><td>Поступление средств по итогам финансового года</td><td><span class=\"todo\">уточняется</span></td></tr><tr><td>Расходование средств по итогам финансового года</td><td><span class=\"todo\">уточняется</span></td></tr></table><ul class=\"dl\"><li>План финансово-хозяйственной деятельности<span><span class=\"todo\">уточняется</span></span></li></ul>";
+C["Вакантные места для приема (перевода) обучающихся"]="<table class=\"card\"><tr><td>Программа</td><td>Основная образовательная программа дошкольного образования</td></tr><tr><td>Места за счёт бюджета</td><td>не предусмотрены</td></tr><tr><td>Вакантные места по договорам</td><td><span class=\"todo\">уточняется</span> (уточняйте по телефону +7 911 995-05-07)</td></tr></table>";
+C["Стипендии и меры поддержки обучающихся"]="<table class=\"card\"><tr><td>Стипендии</td><td>не предусмотрены (дошкольное образование)</td></tr><tr><td>Меры социальной поддержки</td><td>оплата материнским капиталом; налоговый вычет 13% за обучение ребёнка (до 14 300 ₽ в год)</td></tr><tr><td>Общежитие, интернат</td><td>отсутствуют</td></tr></table>";
+C["Международное сотрудничество"]="<p style=\"margin-top:14px;max-width:66ch\">Договоры с иностранными и международными организациями по вопросам образования и науки не заключались и не планируются <span class=\"todo\">уточняется</span>.</p>";
+C["Организация питания в образовательной организации"]="<table class=\"card\"><tr><td>Условия питания</td><td>пятиразовое питание: завтрак, второй завтрак, обед, полдник, ужин</td></tr><tr><td>Меню</td><td>на неделю, по запросу родителей</td></tr><tr><td>Охрана здоровья</td><td>ежедневные прогулки, дневной сон, бактерицидные лампы в группах, мягкая адаптация</td></tr></table>";
+C["Образовательные стандарты и требования"]="<p style=\"margin-top:14px;max-width:66ch\">Образовательная деятельность ведётся по федеральному государственному образовательному стандарту дошкольного образования: приказ Минобрнауки России от 17.10.2013 № 1155, и федеральной образовательной программе дошкольного образования: приказ Минпросвещения России от 25.11.2022 № 1028.</p><p style=\"margin-top:14px;max-width:66ch\">Собственные образовательные стандарты не разрабатывались.</p>";
+const slug=s=>s.toLowerCase().replace(/[^a-zа-яё0-9]+/gi,'-');
+
+let pages=`<div class="page on" id="home">
+<div class="hero grid-paper"><div class="wrap hero-grid">
+  <div>
+    <span class="hand top-note">Hello! Мы на Ахматовской, 6</span>
+    <h1>Английский детский сад, куда ${U('хочется','#ffd31a')} возвращаться</h1>
+    <p class="lead">Берём детей от 1 года 4 месяцев до 7 лет. Первый день можно провести у нас бесплатно и посмотреть, понравится ли ребёнку.</p>
+    <div class="row"><a class="btn" href="#zapis">Записаться на пробный день</a><span class="hand">или звоните Татьяне<br><a href="tel:+79119950507">+7 911 995-05-07</a></span></div>
+  </div>
+  <div class="photos">
+    <figure class="pol tilt-r" style="margin:0"><img src="img/real/05539.jpg" alt="Дети в группе на занятии"><figcaption>наша группа</figcaption></figure>
+    <figure class="pol small" style="margin:0"><img src="img/real/06259.jpg" alt="Обед в детском саду"><figcaption>обед</figcaption></figure>
+  </div>
+</div></div>
+
+<div class="wrap facts">
+  <div class="fact"><b>1,4–7 лет</b><span>возраст детей</span></div>
+  <div class="fact"><b>5 раз</b><span>кормим за день</span></div>
+  <div class="fact"><b>20+</b><span>занятий в стоимости</span></div>
+  <div class="fact"><b>№ 3546</b><span>лицензия с 2018 года</span></div>
+</div>
+
+<section id="o-sade"><div class="wrap split">
+  <div class="media"><figure class="pol tilt-l" style="margin:0"><img src="img/real/05595.jpg" alt="Дети на занятии" loading="lazy"><figcaption>hello, friends!</figcaption></figure></div>
+  <div>
+    <h2>Английский ${U('каждый день','#8cc63f')}, а не раз в неделю</h2>
+    <p>Язык звучит в группе на занятиях, в играх и песнях. Малыши запоминают слова так же, как родные, без зубрёжки.</p>
+    <ul class="list">
+      <li>программа по ФГОС</li>
+      <li>подготовка к школе: счёт, буквы, логика</li>
+      <li>опытные педагоги, свой логопед</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="grid-paper"><div class="wrap split rev">
+  <div class="media"><figure class="pol tilt-r" style="margin:0"><img src="img/real/06257.jpg" alt="Обед в детском саду" loading="lazy"><figcaption>суп, каша, компот</figcaption></figure></div>
+  <div>
+    <h2>Кормим ${U('как дома','#e8553f')}, пять раз в день</h2>
+    <p>Завтрак, второй завтрак, обед, полдник и ужин. Супы, каши, мясо и много фруктов. Ребёнка не нужно докармливать вечером.</p>
+    <span class="side-note">меню на неделю пришлём по запросу</span>
+  </div>
+</div></section>
+
+<section><div class="wrap split">
+  <div class="media"><figure class="pol tilt-l" style="margin:0"><img src="img/real/06037.jpg" alt="Дети на прогулке" loading="lazy"><figcaption>гуляем каждый день</figcaption></figure></div>
+  <div>
+    <h2>Спокойно оставить на ${U('весь день','#3d8bd9')}</h2>
+    <p>Сад работает по нормам СЭС и пожарного надзора, у нас своя огороженная площадка для прогулок.</p>
+    <ul class="list">
+      <li>видеонаблюдение</li>
+      <li>бактерицидные лампы в группах</li>
+      <li>мягкая адаптация: первые дни до 13:00</li>
+      <li>песочная терапия и логопед в саду</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="grid-paper" id="foto"><div class="wrap">
+  <h2>Как у нас ${U('внутри','#3d8bd9')}</h2>
+  <div class="gal"><img src="img/real/05915.jpg" alt="Детский сад Маленькая страна" loading="lazy"><img src="img/real/05949.jpg" alt="Детский сад Маленькая страна" loading="lazy"><img src="img/real/05961.jpg" alt="Детский сад Маленькая страна" loading="lazy"><img src="img/real/05980.jpg" alt="Детский сад Маленькая страна" loading="lazy"><img src="img/real/06029.jpg" alt="Детский сад Маленькая страна" loading="lazy"><img src="img/real/05741.jpg" alt="Детский сад Маленькая страна" loading="lazy"><img src="img/real/05969.jpg" alt="Детский сад Маленькая страна" loading="lazy"><img src="img/real/05670.jpg" alt="Детский сад Маленькая страна" loading="lazy"><img src="img/real/05793.jpg" alt="Детский сад Маленькая страна" loading="lazy"><img src="img/real/06117.jpg" alt="Детский сад Маленькая страна" loading="lazy"><img src="img/real/05535.jpg" alt="Детский сад Маленькая страна" loading="lazy"><img src="img/real/06395.jpg" alt="Детский сад Маленькая страна" loading="lazy"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Наши ${U('воспитатели','#8cc63f')}</h2>
+  <div class="team"><img src="img/real/06301.jpg" alt="Детский сад Маленькая страна" loading="lazy"><img src="img/real/06321.jpg" alt="Детский сад Маленькая страна" loading="lazy"><img src="img/real/06355.jpg" alt="Детский сад Маленькая страна" loading="lazy"><img src="img/real/06364.jpg" alt="Детский сад Маленькая страна" loading="lazy"><img src="img/real/06375.jpg" alt="Детский сад Маленькая страна" loading="lazy"><img src="img/real/06407.jpg" alt="Детский сад Маленькая страна" loading="lazy"></div>
+</div></section>
+
+<section id="ceny"><div class="wrap"><div class="wrap">
+  <h2>Сколько стоит</h2>
+  <div class="sheet" style="background:#fff">
+    <div class="pr"><h3>Полный день<small>пн–пт</small></h3><p>Весь день в саду: занятия, английский, прогулки, сон и пять приёмов пищи.</p><div class="sum">36 000 ₽<small>в месяц</small></div></div>
+    <div class="pr"><h3>Неполный день<small>7:30–12:45</small></h3><p>Утро с занятиями и обедом, на время адаптации.</p><div class="sum">24 000 ₽<small>в месяц</small></div></div>
+    <div class="pr"><h3>Разовые посещения<small>7:30–19:30</small></h3><p>Индивидуальный график, абонемент от 5 дней.</p><div class="sum">2 500 ₽<small>в день</small></div></div>
+    <div class="pr"><h3>Кратковременная группа<small>2–3 часа</small></h3><p>Малыш привыкает к группе и новым людям. Время подбираем под вас.</p><div class="sum">15 000 ₽<small>в месяц</small></div></div>
+    <div class="pr"><h3>Группа выходного дня</h3><p>Когда родителям нужно несколько свободных часов.</p><div class="sum">800 ₽<small>за визит</small></div></div>
+    <div class="pr"><h3>Логопед</h3><p>Ольга Михайловна Екимова. Детям нашего сада 1 500 ₽.</p><div class="sum">1 600 ₽<small>занятие</small></div></div>
+    <div class="pr"><h3>Песочная терапия</h3><p>Абонемент на 8 занятий 2 400 ₽, детям сада 1 600 ₽.</p><div class="sum">300 ₽<small>занятие</small></div></div>
+  </div>
+  <p class="note">Пробный день бесплатно. Цены по <a href="docs/prikaz-ceny-2026.pdf" target="_blank">приказу № 15 от 01.12.2026</a>. Если ребёнок пропустил день, питание пересчитываем: 600 ₽ за полный день, 350 ₽ за неполный.</p>
+</div></section>
+
+<section id="vychet"><div class="wrap split">
+  <div>
+    <h2>Часть денег ${U('вернётся','#8cc63f')}</h2>
+    <p>У сада есть лицензия, поэтому родителям положен налоговый вычет: 13% от оплаты, но не больше 14 300 ₽ за год на ребёнка (лимит расходов 110 000 ₽). Или можно сразу платить материнским капиталом. За одни и те же месяцы вычет и маткапитал не совмещаются.</p>
+  </div>
+  <div class="calc">
+    <label for="pr">Платите в месяц <b id="prv"></b></label>
+    <input id="pr" type="range" min="800" max="36000" step="100" value="24000">
+    <label for="mo">Месяцев в году <b id="mov"></b></label>
+    <input id="mo" type="range" min="1" max="12" value="9">
+    <div class="out"><span>Вернётся на карту</span><b id="res"></b></div>
+  </div>
+</div></section>
+
+<section class="grid-paper"><div class="wrap">
+  <h2>Родители обычно спрашивают</h2>
+  <div style="max-width:780px;margin-top:16px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:6px 26px">
+    <details><summary>С какого возраста берёте?</summary><p>С 1 года 4 месяцев до 7 лет. Группу подбираем по возрасту.</p></details>
+    <details><summary>Как проходит адаптация?</summary><p>Первые дни ребёнок остаётся до 13:00, потом постепенно переходим на полный день.</p></details>
+    <details><summary>Как попасть на пробный день?</summary><p>Позвоните Татьяне или оставьте заявку ниже, подберём дату.</p></details>
+    <details style="border:0"><summary>Есть лицензия?</summary><p>Да, лицензия на образовательную деятельность № 3546 от 21 августа 2018 года.</p></details>
+  </div>
+</div></section>
+
+<section id="zapis"><div class="wrap contact">
+  <div>
+    <h2>Приходите ${U('знакомиться','#ffd31a')}</h2>
+    <a class="big" href="tel:+79119950507">+7 911 995-05-07</a><span class="who">Татьяна, всё расскажет</span>
+    <a class="big" href="tel:+78126081160">+7 812 608-11-60</a><span class="who">рабочий телефон сада</span>
+    <p style="margin-top:22px">г. Пушкин, ул. Ахматовская, 6<br><a href="https://yandex.ru/maps/?text=%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%2C%20%D0%90%D1%85%D0%BC%D0%B0%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2C%206" target="_blank" rel="noopener">Как добраться</a></p>
+  </div>
+  <div class="zap" id="f">
+    <span class="hand" style="font-size:26px;line-height:1">Запишем на пробный день</span>
+    <p style="margin:0">Позвоните или напишите — подберём удобный день и всё покажем.</p>
+    <a class="btn" href="tel:+79119950507">Позвонить Татьяне</a>
+    <a class="btn" style="background:#fff" href="https://vk.me/stranapushkin" target="_blank" rel="noopener">Написать в ВКонтакте</a>
+  </div>
+</div></section>
+</div>`;
+
+const grid=document.getElementById('docsGrid');
+for(const [top,items] of Object.entries(DOCS)){
+  grid.insertAdjacentHTML('beforeend',`<div><b>${top}</b>${items.map(i=>`<a href="#${slug(i)}">${i}</a>`).join('')}</div>`);
+  items.forEach(i=>pages+=`<div class="page" id="${slug(i)}"><section><div class="wrap">
+<p class="crumbs"><a href="#home">Главная</a> / ${top} / ${i}</p><h2>${i}</h2>
+${C[i]||'<p style="margin-top:20px;color:var(--muted)">Документы по разделу можно получить у директора: +7 911 995-05-07.</p>'}</div></section></div>`);
+}
+document.getElementById('main').innerHTML=pages;
+
+const anchors=['zapis','ceny','o-sade','vychet','foto'];
+function route(){
+  const id=decodeURIComponent(location.hash.slice(1))||'home',a=anchors.includes(id),show=a?'home':id;
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===show));
+  document.getElementById('docs').classList.remove('show');
+  document.getElementById('nav').classList.remove('show');
+  if(a)document.getElementById(id).scrollIntoView();else scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+document.getElementById('docsBtn').onclick=()=>document.getElementById('docs').classList.toggle('show');
+document.getElementById('burger').onclick=()=>document.getElementById('nav').classList.toggle('show');
+document.getElementById('lv').onclick=()=>document.body.classList.toggle('lowvision');
+
+const pr=document.getElementById('pr'),mo=document.getElementById('mo'),rub=n=>n.toLocaleString('ru-RU')+' ₽';
+function calc(){document.getElementById('prv').textContent=rub(+pr.value);document.getElementById('mov').textContent=mo.value;document.getElementById('res').textContent=rub(Math.round(Math.min(pr.value*mo.value,110000)*.13))}
+pr.oninput=mo.oninput=calc;calc();
+
+</script>
+</body>
+</html>
